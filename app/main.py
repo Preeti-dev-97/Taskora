@@ -11,13 +11,10 @@ from app.task_routes import router as task_router
 from app.config import SECRET_KEY
 from app.security import get_csrf_token, validate_csrf_token
 
-from app.database import engine, Base
 from app import models
 from app.dependencies import get_db
 from app.auth import hash_password, verify_password
 from app.validators import validate_email, validate_password, validate_name
-
-Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="Taskora",
