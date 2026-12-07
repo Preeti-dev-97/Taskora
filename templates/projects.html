@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Projects - Taskora{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold">My Projects</h2>
+        <p class="text-muted">Manage all your projects in one place.</p>
+    </div>
+
+    <a href="/projects/create" class="btn btn-primary">
+        + New Project
+    </a>
+</div>
+
+<!-- Search projects by name -->
+<form method="GET" action="/projects" class="mb-4">
+    <div class="input-group">
+        <input type="text" name="search" class="form-control" placeholder="Search projects..." value="{{ search }}">
+
+        <button type="submit" class="btn btn-dark">
+            Search
+        </button>
+
+        <a href="/projects" class="btn btn-outline-secondary">
+            Clear
+        </a>
+    </div>
+</form>
+
+{% if projects %}
+
+<div class="row g-3">
+
+    {% for project in projects %}
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <h5>{{ project.name }}</h5>
+
+                <p class="text-muted">
+                    {{ project.description or "No description provided." }}
+                </p>
+
+                <p class="small text-muted">
+                    Tasks: {{ project.tasks|length }}
+                </p>
+
+                <a href="/projects/{{ project.id }}" class="btn btn-outline-primary btn-sm">
+                    View Project
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="alert alert-info">
+    No projects found.
+</div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,31 @@
+/* General page styling */
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* Main content spacing */
+main {
+    min-height: calc(100vh - 70px);
+}
+
+/* Card styling */
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+/* Card hover effect */
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Navigation brand */
+.navbar-brand {
+    letter-spacing: 0.5px;
+}

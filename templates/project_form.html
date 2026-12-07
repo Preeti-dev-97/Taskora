@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Project Form - Taskora{% endblock %}
+
+{% block content %}
+
+    <div class="container py-5">
+
+        <div class="card border-0 shadow-sm mx-auto p-4" style="max-width: 600px;">
+
+            <!-- Change heading depending on create or edit mode -->
+            <h3 class="mb-4">
+                {% if project %}Edit Project{% else %}Create Project{% endif %}
+            </h3>
+
+            <!-- Display validation errors -->
+            {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
+            <!-- Use different URLs for creating and updating -->
+            <form method="POST"
+                action="{% if project %}/projects/{{ project.id }}/edit{% else %}/projects/create{% endif %}">
+
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <div class="mb-3">
+                    <label class="form-label">Project Name</label>
+
+                    <input type="text" name="name" class="form-control" value="{{ project.name if project else '' }}"
+                        maxlength="150" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Description</label>
+
+                    <textarea name="description" class="form-control"
+                        rows="4">{{ project.description if project else '' }}</textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    {% if project %}Update Project{% else %}Create Project{% endif %}
+                </button>
+
+                <a href="/projects" class="btn btn-outline-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+{% endblock %}

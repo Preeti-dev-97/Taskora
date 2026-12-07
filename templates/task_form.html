@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Task Form - Taskora{% endblock %}
+
+{% block content %}
+
+    <div class="container mt-5" style="max-width: 650px;">
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+
+                <h2 class="mb-2">
+                    {% if task %}Edit Task{% else %}Create Task{% endif %}
+                </h2>
+
+                <p class="text-muted">
+                    Project: {{ project.name }}
+                </p>
+
+                {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+
+                {% set title_value = form_data.get('title', task.title if task else '') %}
+                {% set description_value = form_data.get('description', task.description if task else '') %}
+                {% set assignee_value = form_data.get('assigned_to', task.assigned_to if task and task.assigned_to else
+                '') %}
+                {% set status_value = form_data.get('status', task.status if task else 'Pending') %}
+                {% set priority_value = form_data.get('priority', task.priority if task else 'Medium') %}
+
+                <form method="POST"
+                    action="{% if task %}/tasks/{{ task.id }}/edit{% else %}/projects/{{ project.id }}/tasks/create{% endif %}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                    <div class="mb-3">
+                        <label class="form-label">Task Title</label>
+                        <input type="text" name="title" class="form-control" value="{{ title_value }}" required
+                            maxlength="200">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea name="description" class="form-control" rows="3">{{ description_value }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Assign To</label>
+                        <select name="assigned_to" class="form-select">
+                            <option value="">Unassigned</option>
+
+                            {% for person in users %}
+                            <option value="{{ person.id }}" {% if assignee_value|string==person.id|string %}selected{%
+                                endif %}>
+                                {{ person.name }} ({{ person.email }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Status</label>
+                        <select name="task_status" class="form-select">
+                            {% for status in ['Pending', 'In Progress', 'Completed'] %}
+                            <option value="{{ status }}" {% if status_value==status %}selected{% endif %}>
+                                {{ status }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Priority</label>
+                        <select name="priority" class="form-select">
+                            {% for level in ['Low', 'Medium', 'High'] %}
+                            <option value="{{ level }}" {% if priority_value==level %}selected{% endif %}>
+                                {{ level }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        {% if task %}Update Task{% else %}Create Task{% endif %}
+                    </button>
+
+                    <a href="/projects/{{ project.id }}" class="btn btn-secondary">
+                        Cancel
+                    </a>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+{% endblock %}
